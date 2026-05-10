@@ -6,6 +6,7 @@
 
 	let md = $state('');
 	let hash = $state<string>();
+	let shouldInsertHash = $state(true);
 	let pageEl = $state<HTMLDivElement>();
 
 	$effect(() => {
@@ -56,14 +57,20 @@
 
 <div class="page-container">
 	<header class="mb-2 flex flex-wrap items-end justify-between gap-2 max-a4:px-2">
-		<div>
-			{#if !md}
-				<span>{TITLE}</span>
-			{:else}
-				<button type="button" onclick={() => window.print()} class="underline">Print</button>
-				<span>/</span>
-				<button type="button" onclick={() => saveMarkdown()} class="underline">Save</button>
-			{/if}
+		<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+			<div>
+				{#if !md}
+					<span>{TITLE}</span>
+				{:else}
+					<button type="button" onclick={() => window.print()} class="underline">Print</button>
+					<span>/</span>
+					<button type="button" onclick={() => saveMarkdown()} class="underline">Save</button>
+				{/if}
+			</div>
+			<label class="flex items-center gap-1 text-sm">
+				<input type="checkbox" bind:checked={shouldInsertHash} />
+				<span>해시 삽입</span>
+			</label>
 		</div>
 		<form
 			onsubmit={async (e) => {
@@ -99,7 +106,9 @@
 		{#if html}
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 			{@html html}
-			<code class="text-xs empty:hidden">{hash}</code>
+			{#if shouldInsertHash}
+				<code class="text-xs empty:hidden">{hash}</code>
+			{/if}
 		{/if}
 	</div>
 </div>
