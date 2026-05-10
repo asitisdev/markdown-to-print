@@ -1,0 +1,20 @@
+@import '@sun-typeface/suit/fonts/variable/woff2/SUIT-Variable.css';
+
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@theme {
+	--font-sans: 'SUIT Variable';
+
+	/* 1cm = 96px/2.54 */
+	/* 21cm = 49.6062992126rem */
+	--breakpoint-a4: 49.606rem;
+}
+
+@layer base {
+	button:not(:disabled),
+	[role='button']:not(:disabled) {
+		cursor: pointer;
+	}
+}
