@@ -106,8 +106,13 @@
 		{#if html}
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 			{@html html}
-			{#if shouldInsertHash}
-				<code class="text-xs empty:hidden">{hash}</code>
+			{#if shouldInsertHash && hash}
+				<footer class="mt-6 flex justify-end border-t pt-2 text-[0.75rem] text-gray-400">
+					<div class="inline-flex items-center gap-1" aria-label="문서 해시">
+						<span class="font-mono" aria-hidden="true">#</span>
+						<code class="text-gray-700">{hash}</code>
+					</div>
+				</footer>
 			{/if}
 		{/if}
 	</div>
